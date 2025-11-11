@@ -1,0 +1,103 @@
+:root{
+    --bg: #0f1724; /* slate-900-ish */
+    --surface: rgba(17, 24, 39, 0.6);
+    --muted: #94a3b8; /* gray-400 */
+    --accent: #7c3aed; /* indigo/purple */
+    --accent-2: #06b6d4; /* cyan */
+    --glass: rgba(255,255,255,0.04);
+}
+
+/* Make sure Inter (from head) is used as base */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: #e6eef8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hero gradient and decorative blobs */
+.hero-gradient{
+    background: radial-gradient(600px 300px at 10% 10%, rgba(124,58,237,0.12), transparent 6%),
+                radial-gradient(400px 220px at 90% 80%, rgba(6,182,212,0.08), transparent 8%),
+                linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%);
+}
+
+.hero-blobs{position:absolute; inset:0; pointer-events:none;}
+.blob{position:absolute; filter:blur(40px); opacity:0.5;}
+.blob.a{width:420px;height:420px;background:linear-gradient(135deg,var(--accent),#5b21b6);left:-6%;top:-12%;}
+.blob.b{width:300px;height:300px;background:linear-gradient(135deg,var(--accent-2),#0891b2);right:-8%;bottom:-8%;}
+
+/* Simple animation for elements as they appear */
+.animate-on-scroll {
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(.2,.9,.3,1), transform 0.6s cubic-bezier(.2,.9,.3,1);
+    transform: translateY(20px) scale(.995);
+}
+
+.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Card surface */
+.card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(124,58,237,0.08);
+    box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+    border-radius: 14px;
+}
+
+.avatar{
+    width:96px;height:96px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),#5b21b6);color:white;font-weight:700;font-size:28px;box-shadow:0 6px 20px rgba(92,40,180,0.25);
+}
+
+/* Fancy buttons */
+.btn {
+    background: linear-gradient(90deg,var(--accent), #4f46e5);
+    color: white; padding: .65rem 1.1rem; border-radius: .75rem; display:inline-flex;align-items:center;gap:.5rem;
+    box-shadow: 0 8px 30px rgba(59,13,144,0.2);
+}
+.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);}
+
+/* Typing cursor effect */
+#typing-subtitle::after {
+    content: '';
+    display: inline-block;
+    width: 10px; height: 20px; margin-left: 6px; vertical-align: middle;
+    background: var(--accent);
+    animation: blink 0.8s infinite;
+    border-radius: 2px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0; transform: translateY(-2px); }
+}
+
+/* Small responsive helpers */
+@media (max-width:640px){
+    .avatar{width:72px;height:72px;font-size:20px}
+}
+
+/* Timeline styling */
+.timeline-item {
+    position: relative;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 22px; /* center of the circle */
+    top: 48px; /* below the circle */
+    bottom: -24px; /* extend to next item */
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+    opacity: 0.2;
+}
+.timeline-item:last-child::before {
+    display: none;
+}
+
+/* Footer small text */
+footer p{color:var(--muted);}
